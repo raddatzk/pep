@@ -1,12 +1,12 @@
-# Homebrew cask for speed.app. Generated from packaging/homebrew/speed-cask.rb.tmpl by
-# scripts/release-app.sh; it goes to Casks/speed.rb in the tap (github.com/raddatzk/homebrew-tap).
-# Install: brew install --cask raddatzk/tap/speed
-cask "speed" do
+# Homebrew cask for pep.app. Generated from packaging/homebrew/pep-cask.rb.tmpl by
+# scripts/release-app.sh; it goes to Casks/pep.rb in the tap (github.com/raddatzk/homebrew-tap).
+# Install: brew install --cask raddatzk/tap/pep
+cask "pep" do
   version "{{VERSION}}"
   sha256 "{{SHA256}}"
 
-  url "{{HOMEPAGE}}/releases/download/v#{version}/speed-#{version}.zip"
-  name "speed"
+  url "{{HOMEPAGE}}/releases/download/v#{version}/pep-#{version}.zip"
+  name "pep"
   desc "Menu bar button that keeps the Mac awake"
   homepage "{{HOMEPAGE}}"
 
@@ -16,19 +16,19 @@ cask "speed" do
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
-  app "speed.app"
+  app "pep.app"
 
   # brew runs uninstall on upgrades too; quit the app so the new bundle is not replaced underneath it.
-  uninstall quit: "me.raddatz.speed"
+  uninstall quit: "me.raddatz.pep"
 
   zap trash: [
-    "~/Library/Caches/me.raddatz.speed",
-    "~/Library/HTTPStorages/me.raddatz.speed",
-    "~/Library/Preferences/me.raddatz.speed.plist",
+    "~/Library/Caches/me.raddatz.pep",
+    "~/Library/HTTPStorages/me.raddatz.pep",
+    "~/Library/Preferences/me.raddatz.pep.plist",
   ]
 
   caveats <<~EOS
-    speed runs in the menu bar (no Dock icon): click to keep the Mac awake, right
+    pep runs in the menu bar (no Dock icon): click to keep the Mac awake, right
     click for Open at Login, Check for Updates and Quit. It updates
     only when you ask it to; `brew upgrade` works too.
   EOS

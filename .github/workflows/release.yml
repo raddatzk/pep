@@ -1,5 +1,5 @@
-# Release speed for a pushed tag v*: tests, Developer ID build of speed.app, notarization, a
-# GitHub release with build/speed-VERSION.dmg (download by hand), build/speed-VERSION.zip
+# Release pep for a pushed tag v*: tests, Developer ID build of pep.app, notarization, a
+# GitHub release with build/pep-VERSION.dmg (download by hand), build/pep-VERSION.zip
 # (Sparkle, Homebrew) and build/appcast.xml (Sparkle's update feed), then the cask in
 # github.com/raddatzk/homebrew-tap. Secrets and the one-time setup: docs/RELEASE.md.
 #
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   release:
-    # GitHub's Xcode 27 image: macOS 27 on Apple silicon with the macOS 27 SDK speed is built
+    # GitHub's Xcode 27 image: macOS 27 on Apple silicon with the macOS 27 SDK pep is built
     # with (target macOS 26). There is no "macos-27" label; macos-26 lacks the SDK.
     runs-on: xcode-27
     timeout-minutes: 60
@@ -33,12 +33,12 @@ jobs:
       PUBLISH: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
     defaults:
       run:
-        working-directory: speed
+        working-directory: pep
     steps:
-      - name: Check out speed
+      - name: Check out pep
         uses: actions/checkout@v5
         with:
-          path: speed
+          path: pep
           fetch-depth: 0 # git describe and the commit count (CFBundleVersion, which Sparkle compares)
           persist-credentials: false
 
@@ -88,11 +88,11 @@ jobs:
         if: env.PUBLISH != 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: speed-app
+          name: pep-app
           path: |
-            speed/build/speed-*.zip
-            speed/build/speed-*.dmg
-            speed/build/appcast.xml
+            pep/build/pep-*.zip
+            pep/build/pep-*.dmg
+            pep/build/appcast.xml
           retention-days: 7
 
       # The cask and the appcast point at the zip in the release: upload before the tap is pushed.
@@ -101,14 +101,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip="build/speed-${TAG#v}.zip"
-          dmg="build/speed-${TAG#v}.dmg"
+          zip="build/pep-${TAG#v}.zip"
+          dmg="build/pep-${TAG#v}.dmg"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" "$dmg" "$zip" build/appcast.xml --clobber --repo "$GITHUB_REPOSITORY"
           else
             # --notes-from-tag reads the tag from this checkout and refuses --repo; gh takes the
             # repository from the origin remote here.
-            gh release create "$TAG" "$dmg" "$zip" build/appcast.xml --verify-tag --title "speed ${TAG#v}" --notes-from-tag
+            gh release create "$TAG" "$dmg" "$zip" build/appcast.xml --verify-tag --title "pep ${TAG#v}" --notes-from-tag
           fi
 
       - name: Push the tap

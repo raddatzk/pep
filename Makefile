@@ -1,9 +1,9 @@
-# speed. The app is generated with XcodeGen and built with xcodebuild.
+# pep. The app is generated with XcodeGen and built with xcodebuild.
 
 CONFIG := Debug
-XCODEBUILD := xcodebuild -project speed.xcodeproj -scheme speed -derivedDataPath build/DerivedData \
+XCODEBUILD := xcodebuild -project pep.xcodeproj -scheme pep -derivedDataPath build/DerivedData \
 	-destination 'platform=macOS,arch=arm64' -quiet
-APP := build/DerivedData/Build/Products/$(CONFIG)/speed.app
+APP := build/DerivedData/Build/Products/$(CONFIG)/pep.app
 
 # Sign local builds with the team identity, so the login item survives rebuilds. IDENTITY=- for ad-hoc.
 IDENTITY ?= Developer ID Application
@@ -12,7 +12,7 @@ IDENTITY ?= Developer ID Application
 
 all: test build
 
-# Generate speed.xcodeproj from project.yml (not in git).
+# Generate pep.xcodeproj from project.yml (not in git).
 generate:
 	xcodegen generate --quiet
 
@@ -25,8 +25,8 @@ test: generate
 
 # Build and launch. Quit a running instance first: `open` would only re-activate it.
 run: build
-	@killall speed 2>/dev/null && sleep 1 || true
+	@killall pep 2>/dev/null && sleep 1 || true
 	open "$(APP)"
 
 clean:
-	rm -rf speed.xcodeproj build
+	rm -rf pep.xcodeproj build

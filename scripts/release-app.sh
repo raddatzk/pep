@@ -1,30 +1,30 @@
 #!/bin/zsh
-# Build, notarize and package speed.app for a release tag, write the Sparkle appcast and render
+# Build, notarize and package pep.app for a release tag, write the Sparkle appcast and render
 # the Homebrew cask (docs/RELEASE.md).
 #
 #   scripts/release-app.sh TAG [TAP_DIR]
 #   scripts/release-app.sh --dry-run [TAP_DIR]   current checkout, no tag checks (to try it out)
 #
 #   TAG      a tag on HEAD, e.g. v0.1.0; the working tree must be clean
-#   TAP_DIR  checkout of the tap (homebrew-tap): the cask goes to TAP_DIR/Casks/speed.rb and
+#   TAP_DIR  checkout of the tap (homebrew-tap): the cask goes to TAP_DIR/Casks/pep.rb and
 #            is committed there, not pushed. Without it the cask is printed to stdout.
 #
 # Needs: the "Developer ID Application" identity in the keychain search list; notarytool
-# credentials — the keychain profile "speed-notary" (xcrun notarytool store-credentials,
+# credentials — the keychain profile "pep-notary" (xcrun notarytool store-credentials,
 # NOTARY_PROFILE=name for another), or an App Store Connect API key through NOTARY_KEY (path to the
 # AuthKey_….p8), NOTARY_KEY_ID and NOTARY_ISSUER (empty for an individual key); the Sparkle EdDSA
 # key — in the login keychain (Sparkle's generate_keys put it there) or a file through
 # SPARKLE_KEY_FILE (CI) — and its public half in project.yml (SPARKLE_PUBLIC_KEY). CI uses the API
 # key and scripts/ci-signing.sh. This script never handles passwords.
 #
-# Result: build/speed-VERSION.zip (signed, notarized, stapled; for Sparkle and Homebrew),
-# build/speed-VERSION.dmg (the same app with a link to Applications, signed, notarized, stapled;
+# Result: build/pep-VERSION.zip (signed, notarized, stapled; for Sparkle and Homebrew),
+# build/pep-VERSION.dmg (the same app with a link to Applications, signed, notarized, stapled;
 # for downloading by hand) and build/appcast.xml (the update feed, signed with the EdDSA key). Nothing is uploaded, pushed or published; the commands for that
 # are printed at the end.
 set -euo pipefail
 
 REPO_DIR="${0:A:h:h}"
-NOTARY_PROFILE="${NOTARY_PROFILE:-speed-notary}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-pep-notary}"
 if [[ -n "${NOTARY_KEY:-}" ]]; then
   NOTARY_AUTH=(--key "$NOTARY_KEY" --key-id "${NOTARY_KEY_ID:?NOTARY_KEY_ID must be set with NOTARY_KEY}")
   if [[ -n "${NOTARY_ISSUER:-}" ]]; then NOTARY_AUTH+=(--issuer "$NOTARY_ISSUER"); fi
@@ -72,13 +72,13 @@ fi
 
 say "build $TAG"
 IDENTITY="Developer ID Application" VERSION="$TAG" "$REPO_DIR/scripts/build-app.sh" >&2
-APP="$REPO_DIR/build/speed.app"
-ZIP="$REPO_DIR/build/speed-$VERSION.zip"
+APP="$REPO_DIR/build/pep.app"
+ZIP="$REPO_DIR/build/pep-$VERSION.zip"
 SPARKLE_BIN="$REPO_DIR/build/SourcePackages/artifacts/sparkle/Sparkle/bin"
 key=$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" "$APP/Contents/Info.plist" 2>/dev/null || true)
 [[ -n "$key" ]] || die "no SUPublicEDKey: set SPARKLE_PUBLIC_KEY in project.yml (docs/RELEASE.md, 'Sparkle key')"
 
-DMG="$REPO_DIR/build/speed-$VERSION.dmg"
+DMG="$REPO_DIR/build/pep-$VERSION.dmg"
 
 # Submit a file to the notary service and wait; stop with its log unless it is accepted.
 notarize() {
@@ -115,8 +115,8 @@ FEED_DIR="$REPO_DIR/build/appcast"
 /bin/rm -rf "${FEED_DIR:?}"
 mkdir -p "$FEED_DIR"
 /bin/cp -f "$ZIP" "$FEED_DIR/"
-# speed's own key: the keychain account "speed" (generate_keys --account speed), or a file.
-key_args=(--account speed)
+# pep's own key: the keychain account "pep" (generate_keys --account pep), or a file.
+key_args=(--account pep)
 [[ -n "${SPARKLE_KEY_FILE:-}" ]] && key_args=(--ed-key-file "$SPARKLE_KEY_FILE")
 "$SPARKLE_BIN/generate_appcast" "${key_args[@]}" \
   --download-url-prefix "$homepage/releases/download/$TAG/" \
@@ -127,21 +127,21 @@ grep -q 'sparkle:edSignature=' "$FEED_DIR/appcast.xml" || die "the appcast has n
 say "build/appcast.xml"
 
 cask=$(sed -e "s#{{HOMEPAGE}}#$homepage#g" -e "s#{{VERSION}}#$VERSION#g" -e "s#{{SHA256}}#$sha#g" \
-  "$REPO_DIR/packaging/homebrew/speed-cask.rb.tmpl" | sed '1,3d')
+  "$REPO_DIR/packaging/homebrew/pep-cask.rb.tmpl" | sed '1,3d')
 
 if [[ -z "$TAP_DIR" ]]; then
   print -r -- "$cask"
 else
   git -C "$TAP_DIR" rev-parse --git-dir >/dev/null 2>&1 || die "$TAP_DIR is not a git repository"
   mkdir -p "$TAP_DIR/Casks"
-  print -r -- "$cask" > "$TAP_DIR/Casks/speed.rb"
-  say "wrote $TAP_DIR/Casks/speed.rb"
+  print -r -- "$cask" > "$TAP_DIR/Casks/pep.rb"
+  say "wrote $TAP_DIR/Casks/pep.rb"
   if (( DRY )); then
     say "dry run: not committed in the tap"
   else
-    git -C "$TAP_DIR" add Casks/speed.rb
-    git -C "$TAP_DIR" diff --cached --quiet -- Casks/speed.rb ||
-      git -C "$TAP_DIR" commit -q -m "speed $VERSION" -- Casks/speed.rb
+    git -C "$TAP_DIR" add Casks/pep.rb
+    git -C "$TAP_DIR" diff --cached --quiet -- Casks/pep.rb ||
+      git -C "$TAP_DIR" commit -q -m "pep $VERSION" -- Casks/pep.rb
     say "committed $(git -C "$TAP_DIR" log -1 --format='%h %s')"
   fi
 fi
@@ -149,7 +149,7 @@ fi
 if (( ! DRY )) && [[ -z "${CI:-}" ]]; then
   cat >&2 <<EOF2
 release-app: publish (in this order: the cask and the appcast point at the uploaded zip):
-  gh release create $TAG "$DMG" "$ZIP" "$REPO_DIR/build/appcast.xml" --title "speed $VERSION" --notes-from-tag   # in $REPO_DIR
+  gh release create $TAG "$DMG" "$ZIP" "$REPO_DIR/build/appcast.xml" --title "pep $VERSION" --notes-from-tag   # in $REPO_DIR
   ${TAP_DIR:+git -C $TAP_DIR push}
 EOF2
 fi

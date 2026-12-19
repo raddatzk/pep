@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Sign speed.app inside-out with the hardened runtime: Sparkle's helpers, the framework, then the
+# Sign pep.app inside-out with the hardened runtime: Sparkle's helpers, the framework, then the
 # app. The hardened runtime's library validation only loads frameworks signed by the same team, so
 # Sparkle (signed by its own project) must be re-signed with ours. Used by `make sign` and
 # scripts/build-app.sh.
@@ -12,7 +12,7 @@ set -euo pipefail
 
 APP="${1:?usage: sign-app.sh APP [IDENTITY]}"
 IDENTITY="${2:-Developer ID Application}"
-BUNDLE_ID="me.raddatz.speed"
+BUNDLE_ID="me.raddatz.pep"
 TS=--timestamp=none
 [[ "$IDENTITY" == Developer\ ID* ]] && TS=--timestamp
 

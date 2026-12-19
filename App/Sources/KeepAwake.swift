@@ -18,7 +18,7 @@ final class KeepAwake {
             let result = IOPMAssertionCreateWithName(
                 kIOPMAssertPreventUserIdleDisplaySleep as CFString,
                 IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                "speed keeps the Mac awake" as CFString,
+                "pep keeps the Mac awake" as CFString,
                 &id
             )
             if result == kIOReturnSuccess { assertion = id }

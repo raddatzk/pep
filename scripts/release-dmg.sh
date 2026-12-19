@@ -6,7 +6,7 @@
 #
 # Notary credentials as in release-app.sh: NOTARY_KEY (path to the AuthKey_….p8), NOTARY_KEY_ID and
 # NOTARY_ISSUER (CI, scripts/ci-signing.sh), or the keychain profile NOTARY_PROFILE (default
-# "speed-notary").
+# "pep-notary").
 set -euo pipefail
 
 APP="${1:?usage: release-dmg.sh APP DMG}"
@@ -19,7 +19,7 @@ if [[ -n "${NOTARY_KEY:-}" ]]; then
   auth=(--key "$NOTARY_KEY" --key-id "${NOTARY_KEY_ID:?NOTARY_KEY_ID must be set with NOTARY_KEY}")
   if [[ -n "${NOTARY_ISSUER:-}" ]]; then auth+=(--issuer "$NOTARY_ISSUER"); fi
 else
-  auth=(--keychain-profile "${NOTARY_PROFILE:-speed-notary}")
+  auth=(--keychain-profile "${NOTARY_PROFILE:-pep-notary}")
 fi
 
 # The image holds the stapled app, so the app works offline even without the image's own ticket.

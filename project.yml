@@ -1,6 +1,6 @@
-# XcodeGen project for speed. The .xcodeproj and App/Info.plist are generated and not in git; run
+# XcodeGen project for pep. The .xcodeproj and App/Info.plist are generated and not in git; run
 # `make generate` after changing this file.
-name: speed
+name: pep
 
 options:
   bundleIdPrefix: me.raddatz
@@ -24,17 +24,17 @@ settings:
     CODE_SIGN_STYLE: Automatic
     ENABLE_HARDENED_RUNTIME: YES
     # One binary even in Debug: `make sign` re-signs the app with the team identity, and a separate
-    # speed.debug.dylib would keep its ad-hoc signature, which dyld refuses.
+    # pep.debug.dylib would keep its ad-hoc signature, which dyld refuses.
     ENABLE_DEBUG_DYLIB: NO
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-    # The public half of speed's Sparkle signing key (keychain account "speed", docs/RELEASE.md
+    # The public half of pep's Sparkle signing key (keychain account "pep", docs/RELEASE.md
     # "One-time setup"). Updates must be signed with its private half.
     SPARKLE_PUBLIC_KEY: "VMsP6Cr40CqZK27NpPukL8WmpInOmGVCBjo+3jS/CcE="
     MARKETING_VERSION: "0.0.1"
     CURRENT_PROJECT_VERSION: "1"
 
 targets:
-  speed:
+  pep:
     type: application
     platform: macOS
     sources:
@@ -42,22 +42,22 @@ targets:
       # The app's texts, English and German.
       - path: App/Localizable.xcstrings
       # The app icon, an Icon Composer file (Liquid Glass layers as SVG).
-      - path: App/Resources/speed.icon
+      - path: App/Resources/pep.icon
     dependencies:
       - package: Sparkle
         product: Sparkle
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.speed
-        PRODUCT_NAME: speed
+        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.pep
+        PRODUCT_NAME: pep
         # With the default "AppIcon" the compiler builds the icon but Info.plist never names it.
-        ASSETCATALOG_COMPILER_APPICON_NAME: speed
+        ASSETCATALOG_COMPILER_APPICON_NAME: pep
     info:
       path: App/Info.plist
       properties:
-        CFBundleName: speed
-        CFBundleDisplayName: speed
-        CFBundleExecutable: speed
+        CFBundleName: pep
+        CFBundleDisplayName: pep
+        CFBundleExecutable: pep
         CFBundlePackageType: APPL
         CFBundleShortVersionString: "0.0.1"
         CFBundleVersion: "1"
@@ -69,14 +69,14 @@ targets:
         NSHumanReadableCopyright: "MIT License"
         # Sparkle: the appcast of the latest GitHub release, read only when the user asks. No
         # background checks, and no offer to switch them on.
-        SUFeedURL: "https://github.com/raddatzk/speed/releases/latest/download/appcast.xml"
+        SUFeedURL: "https://github.com/raddatzk/pep/releases/latest/download/appcast.xml"
         SUPublicEDKey: "$(SPARKLE_PUBLIC_KEY)"
         SUEnableAutomaticChecks: false
         SUAllowsAutomaticUpdates: false
         SUVerifyUpdateBeforeExtraction: true
 
   # Runs without the app: the one file with logic is compiled in.
-  speedTests:
+  pepTests:
     type: bundle.unit-test
     platform: macOS
     sources:
@@ -84,14 +84,14 @@ targets:
       - path: App/Sources/KeepAwake.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.speed.tests
+        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.pep.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  speed:
+  pep:
     build:
       targets:
-        speed: all
-        speedTests: [test]
+        pep: all
+        pepTests: [test]
     test:
-      targets: [speedTests]
+      targets: [pepTests]

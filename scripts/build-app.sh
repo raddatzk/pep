@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Generate, build and sign build/speed.app as it is released (docs/RELEASE.md).
+# Generate, build and sign build/pep.app as it is released (docs/RELEASE.md).
 #
 #   scripts/build-app.sh                                  sign with "Developer ID Application"
 #                                                         (secure timestamp), as released
@@ -11,11 +11,11 @@
 # stamped into SUPublicEDKey; a release refuses to build without it (scripts/release-app.sh).
 # Packages are cloned into build/SourcePackages, so Sparkle's tools sit at
 # build/SourcePackages/artifacts/sparkle/Sparkle/bin. The unsigned intermediate in build/products is
-# removed after assembly, so Launch Services never picks it as "speed".
+# removed after assembly, so Launch Services never picks it as "pep".
 set -euo pipefail
 
 REPO="${0:A:h:h}"
-OUT="$REPO/build/speed.app"
+OUT="$REPO/build/pep.app"
 PRODUCTS="$REPO/build/products"
 IDENTITY="${IDENTITY:-Developer ID Application}"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
@@ -30,9 +30,9 @@ cd "$REPO"
 say "generate the Xcode project"
 xcodegen generate --quiet
 
-say "build speed $VERSION (arm64, Release)"
+say "build pep $VERSION (arm64, Release)"
 /bin/rm -rf "${PRODUCTS:?}"
-xcodebuild -project speed.xcodeproj -scheme speed -configuration Release \
+xcodebuild -project pep.xcodeproj -scheme pep -configuration Release \
   -destination 'generic/platform=macOS' \
   -clonedSourcePackagesDirPath "$REPO/build/SourcePackages" \
   ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
@@ -44,9 +44,9 @@ xcodebuild -project speed.xcodeproj -scheme speed -configuration Release \
 say "assemble $OUT"
 /bin/rm -rf "${OUT:?}"
 mkdir -p "$REPO/build"
-/bin/cp -Rf "$PRODUCTS/speed.app" "$OUT"
-"$LSREGISTER" -u "$PRODUCTS/speed.app" 2>/dev/null || true
-/bin/rm -rf "${PRODUCTS:?}/speed.app" "${PRODUCTS:?}/speed.app.dSYM"
+/bin/cp -Rf "$PRODUCTS/pep.app" "$OUT"
+"$LSREGISTER" -u "$PRODUCTS/pep.app" 2>/dev/null || true
+/bin/rm -rf "${PRODUCTS:?}/pep.app" "${PRODUCTS:?}/pep.app.dSYM"
 
 # Stamp the version the release is cut for (project.yml carries only a placeholder).
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $SHORT" "$OUT/Contents/Info.plist"

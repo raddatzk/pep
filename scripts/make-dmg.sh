@@ -4,7 +4,7 @@
 # installing is one drag. The image is signed with IDENTITY (secure timestamp unless ad hoc);
 # notarizing and stapling it is the caller's job (release-dmg.sh).
 #
-#   scripts/make-dmg.sh APP DMG [IDENTITY]     e.g. build/speed.app build/speed-1.0.0.dmg
+#   scripts/make-dmg.sh APP DMG [IDENTITY]     e.g. build/pep.app build/pep-1.0.0.dmg
 #
 # The layout is written by dmgbuild (packaging/dmg/settings.py; no Finder scripting, so it works on
 # a CI runner), installed once into build/dmgbuild (a venv, pinned version). The background is drawn

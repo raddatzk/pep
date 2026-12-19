@@ -53,7 +53,7 @@ final class StatusItemController: NSObject {
         if !updater.canCheck { update.action = nil }
         menu.addItem(update)
         menu.addItem(.separator())
-        let quit = NSMenuItem(title: String(localized: "Quit speed"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        let quit = NSMenuItem(title: String(localized: "Quit pep"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
         quit.target = NSApp
         menu.addItem(quit)
         return menu

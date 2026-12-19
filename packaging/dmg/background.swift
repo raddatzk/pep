@@ -2,7 +2,7 @@
 // an arrow from where the app's icon sits to where the Applications link sits, and a caption.
 // Written at 1x and 2x; dmgbuild puts both into the image so Retina screens get the sharp one.
 //
-//   swift packaging/dmg/background.swift NAME ACCENT OUT_DIR     e.g. speed FF3D7F build/dmg
+//   swift packaging/dmg/background.swift NAME ACCENT OUT_DIR     e.g. pep FF3D7F build/dmg
 //
 // The geometry matches packaging/dmg/settings.py: a 640 × 400 pt window, 128 pt icons centred at
 // (170, 190) and (470, 190), measured from the top left.

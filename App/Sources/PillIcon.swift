@@ -1,6 +1,6 @@
 import AppKit
 
-/// The menu bar icon: a capsule that sleeps while speed is off and stares while it is on.
+/// The menu bar icon: a capsule that sleeps while pep is off and stares while it is on.
 enum PillIcon {
     static func image(awake: Bool, description: String) -> NSImage {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in

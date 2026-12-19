@@ -15,14 +15,14 @@
 #   NOTARY_API_ISSUER_ID         the issuer ID (empty for an individual key)
 #   SPARKLE_PRIVATE_KEY          the Sparkle EdDSA private key (generate_keys -x prints it)
 # and appends NOTARY_KEY, NOTARY_KEY_ID, NOTARY_ISSUER and SPARKLE_KEY_FILE to $GITHUB_ENV for
-# release-app.sh. speed needs no provisioning profile: no keychain group, no App Group. The
+# release-app.sh. pep needs no provisioning profile: no keychain group, no App Group. The
 # keychain password is random and never leaves the job.
 set -euo pipefail
 
 [[ -n "${CI:-}" && -n "${RUNNER_TEMP:-}" ]] || {
   echo "ci-signing: only for CI runners (needs CI and RUNNER_TEMP)" >&2; exit 1; }
 
-WORK="$RUNNER_TEMP/speed-signing"
+WORK="$RUNNER_TEMP/pep-signing"
 KEYCHAIN="$WORK/signing.keychain-db"
 say() { echo "ci-signing: $*" >&2; }
 die() { echo "ci-signing: $*" >&2; exit 1; }

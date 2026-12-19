@@ -1,4 +1,4 @@
-# speed
+# pep
 
 One button in the menu bar that keeps your Mac awake.
 
@@ -10,11 +10,11 @@ No settings, no permissions, no background network access. In English and German
 ## Install
 
 ```bash
-brew install --cask raddatzk/tap/speed
+brew install --cask raddatzk/tap/pep
 ```
 
-Or download the disk image from the [latest release](https://github.com/raddatzk/speed/releases/latest)
-and drag speed to Applications.
+Or download the disk image from the [latest release](https://github.com/raddatzk/pep/releases/latest)
+and drag pep to Applications.
 
 ## Build
 
@@ -24,6 +24,6 @@ Needs Xcode 27 and XcodeGen (`brew install xcodegen`). Without the team's signin
 make run
 ```
 
-What speed is and deliberately isn't: [docs/VISION.md](docs/VISION.md). Releasing: [docs/RELEASE.md](docs/RELEASE.md).
+What pep is and deliberately isn't: [docs/VISION.md](docs/VISION.md). Releasing: [docs/RELEASE.md](docs/RELEASE.md).
 
 MIT License

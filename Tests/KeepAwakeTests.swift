@@ -12,7 +12,7 @@ struct KeepAwakeTests {
         let own = all[NSNumber(value: ProcessInfo.processInfo.processIdentifier)] ?? []
         return own.filter {
             $0[kIOPMAssertionTypeKey] as? String == kIOPMAssertPreventUserIdleDisplaySleep
-                && $0[kIOPMAssertionNameKey] as? String == "speed keeps the Mac awake"
+                && $0[kIOPMAssertionNameKey] as? String == "pep keeps the Mac awake"
         }.count
     }
 
