@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- The capsule, two halves -->
+<g transform="translate(512 512) rotate(-24)">
+<path d="M0 -190 H-200 A190 190 0 0 0 -200 190 H0 Z" fill="#FF3D7F"/>
+<path d="M0 -190 H200 A190 190 0 0 1 200 190 H0 Z" fill="#FFD23F"/>
+</g>
+</svg>

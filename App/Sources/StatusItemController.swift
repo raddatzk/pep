@@ -34,10 +34,7 @@ final class StatusItemController: NSObject {
     private func showState() {
         let isOn = keepAwake.isOn
         let text = isOn ? String(localized: "Keeping your Mac awake") : String(localized: "Your Mac can sleep")
-        item.button?.image = NSImage(
-            systemSymbolName: isOn ? "gauge.with.dots.needle.100percent" : "gauge.with.dots.needle.0percent",
-            accessibilityDescription: text
-        )
+        item.button?.image = PillIcon.image(awake: isOn, description: text)
         item.button?.appearsDisabled = !isOn
         item.button?.toolTip = text
     }

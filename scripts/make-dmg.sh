@@ -16,7 +16,7 @@ APP="${1:?usage: make-dmg.sh APP DMG [IDENTITY]}"
 DMG="${2:?usage: make-dmg.sh APP DMG [IDENTITY]}"
 IDENTITY="${3:-}"
 REPO_DIR="${0:A:h:h}"
-ACCENT="F97316"           # the app's colour, hex RGB
+ACCENT="FF3D7F"           # the app's colour, hex RGB
 DMGBUILD_VERSION="2.0.0"
 
 die() { echo "make-dmg: $*" >&2; exit 1; }

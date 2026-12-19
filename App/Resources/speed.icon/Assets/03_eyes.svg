@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- Wide awake: blown pupils -->
+<g transform="translate(512 512) rotate(-24)">
+<circle cx="-128" cy="0" r="104" fill="#FFFFFF"/><circle cx="-128" cy="0" r="74" fill="#140A2E"/><circle cx="-102" cy="-28" r="20" fill="#FFFFFF"/>
+<circle cx="128" cy="0" r="104" fill="#FFFFFF"/><circle cx="128" cy="0" r="74" fill="#140A2E"/><circle cx="154" cy="-28" r="20" fill="#FFFFFF"/>
+</g>
+</svg>

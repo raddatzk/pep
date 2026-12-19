@@ -17,8 +17,9 @@ switch.
 | Click | Toggles keeping the Mac awake |
 | Right click (or Control-click) | A menu with exactly three items: **Open at Login** (on/off), **Check for Updates…** and **Quit speed** |
 
-The icon is a speedometer, and it is the only status display: needle at full speed while the Mac is
-kept awake, needle at zero and dimmed while it isn't. The tooltip and VoiceOver say the same in words.
+The icon is a pill, and it is the only status display: wide awake and staring while the Mac is kept
+awake, asleep and dimmed while it isn't. The tooltip and VoiceOver say the same in words. speed is
+meant as in staying up all night, not as in velocity: no speedometers.
 
 ## How it behaves
 
