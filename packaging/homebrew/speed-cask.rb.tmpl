@@ -10,11 +10,11 @@ cask "speed" do
   desc "Menu bar button that keeps the Mac awake"
   homepage "{{HOMEPAGE}}"
 
-  # The app updates itself with Sparkle; `brew upgrade` leaves it alone unless --greedy.
+  # The app updates itself with Sparkle; brew compares the installed app, not just its own record.
   auto_updates true
   # arm64 only, like the release build. The app itself requires macOS 26 (LSMinimumSystemVersion).
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "speed.app"
 
@@ -29,7 +29,7 @@ cask "speed" do
 
   caveats <<~EOS
     speed runs in the menu bar (no Dock icon): click to keep the Mac awake, right
-    click for Open at Login, Check for Updates and Quit. It updates itself;
-    `brew upgrade` leaves it alone.
+    click for Open at Login, Check for Updates and Quit. It updates
+    only when you ask it to; `brew upgrade` works too.
   EOS
 end
