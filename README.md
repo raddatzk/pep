@@ -5,6 +5,13 @@ One button in the menu bar that keeps your Mac awake.
 - **Click:** the Mac and its display stay awake. Click again: it sleeps as usual.
 - **Right click:** Open at Login, Check for Updates…, Quit.
 
+Other apps and scripts can switch it with `pep://on`, `pep://off` and `pep://toggle`; `-g` keeps the
+app you are working in at the front:
+
+```bash
+open -g pep://toggle
+```
+
 No settings, no permissions, no background network access. In English and German. macOS 26 or later on Apple silicon.
 
 ## Install

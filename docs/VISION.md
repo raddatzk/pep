@@ -17,6 +17,10 @@ switch.
 | Click | Toggles keeping the Mac awake |
 | Right click (or Control-click) | A menu with exactly three items: **Open at Login** (on/off), **Check for Updates…** and **Quit pep** |
 
+Other apps can press the button too: `pep://on`, `pep://off` and `pep://toggle`, for example from a
+trackpad corner in [tapboard](https://github.com/raddatzk/tapboard). The URL starts pep if it isn't
+running.
+
 The icon is a pill, and it is the only status display: wide awake and staring while the Mac is kept
 awake, asleep and dimmed while it isn't. The tooltip and VoiceOver say the same in words. The name
 is meant as in pep pill, the thing that keeps you up all night.
@@ -27,8 +31,8 @@ is meant as in pep pill, the thing that keeps you up all night.
   inactivity, so the screen saver and the automatic lock stay away too.
 - **What you do yourself still works.** Closing the lid, Apple menu → Sleep and locking the screen
   behave as always.
-- **It always starts off.** Also after a login: pep never keeps the Mac awake without a click, and
-  there is no remembered state to wonder about.
+- **It always starts off.** Also after a login: pep never keeps the Mac awake without being asked, by
+  a click or a `pep://` URL, and there is no remembered state to wonder about.
 - **Nothing lingers.** When pep quits or crashes, macOS drops the request by itself.
 - **Updates only when asked.** pep looks for a new version when you choose Check for Updates…, never
   in the background, and never shows a window by itself.
@@ -47,6 +51,10 @@ different app.
 - **AppKit only, no SwiftUI.** `MenuBarExtra` can't tell a click from a right click; `NSStatusItem` can.
 - **An IOKit power assertion** (`PreventUserIdleDisplaySleep`), the same mechanism as `caffeinate -d`.
   It is listed under the name pep in `pmset -g assertions`.
+- **A URL scheme for other apps**, not Shortcuts actions. Any app can open a URL directly, while
+  another app's actions only run through a shortcut the user has to make first. The price: any app,
+  and a web page after the browser's question, can switch pep too. The worst case is a Mac that stays
+  awake or may sleep, and the pill shows it. There is no way to ask for the state.
 - **`SMAppService` for Open at Login.** The system owns the state; the menu reads it on every opening.
   If the user has blocked the item in System Settings, pep opens that page instead of failing quietly.
 - **Sparkle 2 for updates**, the only dependency, as in tapboard but without its daily check

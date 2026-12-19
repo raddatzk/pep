@@ -66,6 +66,10 @@ targets:
         # Menu bar only, no Dock icon.
         LSUIElement: true
         CFBundleDevelopmentRegion: en
+        # pep://on, pep://off, pep://toggle for other apps (App/Sources/Command.swift).
+        CFBundleURLTypes:
+          - CFBundleURLName: me.raddatz.pep
+            CFBundleURLSchemes: [pep]
         NSHumanReadableCopyright: "MIT License"
         # Sparkle: the appcast of the latest GitHub release, read only when the user asks. No
         # background checks, and no offer to switch them on.
@@ -75,13 +79,14 @@ targets:
         SUAllowsAutomaticUpdates: false
         SUVerifyUpdateBeforeExtraction: true
 
-  # Runs without the app: the one file with logic is compiled in.
+  # Runs without the app: the files with logic are compiled in.
   pepTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - path: Tests
       - path: App/Sources/KeepAwake.swift
+      - path: App/Sources/Command.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.pep.tests

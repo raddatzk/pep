@@ -1,7 +1,8 @@
 import AppKit
 import ServiceManagement
 
-/// The whole interface: a click toggles, a right click opens the menu (docs/VISION.md).
+/// The whole interface: a click toggles, a right click opens the menu, and `pep://` URLs do what a
+/// click does (docs/VISION.md).
 @MainActor
 final class StatusItemController: NSObject {
     private let keepAwake = KeepAwake()
@@ -25,10 +26,14 @@ final class StatusItemController: NSObject {
             item.menu = nil
         } else {
             let wasOn = keepAwake.isOn
-            keepAwake.toggle()
+            perform(.toggle)
             if keepAwake.isOn == wasOn { NSSound.beep() }
-            showState()
         }
+    }
+
+    func perform(_ command: Command) {
+        keepAwake.perform(command)
+        showState()
     }
 
     private func showState() {

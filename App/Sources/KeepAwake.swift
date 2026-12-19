@@ -8,8 +8,17 @@ final class KeepAwake {
 
     var isOn: Bool { assertion != nil }
 
-    /// Switches over; stays off if macOS refuses the assertion.
-    func toggle() {
+    func perform(_ command: Command) {
+        switch command {
+        case .on: set(true)
+        case .off: set(false)
+        case .toggle: set(!isOn)
+        }
+    }
+
+    /// Stays off if macOS refuses the assertion.
+    private func set(_ on: Bool) {
+        guard on != isOn else { return }
         if let assertion {
             IOPMAssertionRelease(assertion)
             self.assertion = nil

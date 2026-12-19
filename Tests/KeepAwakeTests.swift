@@ -22,11 +22,25 @@ struct KeepAwakeTests {
         #expect(heldAssertions() == 0)
 
         for _ in 1...2 {
-            keepAwake.toggle()
+            keepAwake.perform(.toggle)
             #expect(keepAwake.isOn)
             #expect(heldAssertions() == 1)
 
-            keepAwake.toggle()
+            keepAwake.perform(.toggle)
+            #expect(!keepAwake.isOn)
+            #expect(heldAssertions() == 0)
+        }
+    }
+
+    @Test func onAndOffSetTheStateHoweverOftenTheyCome() {
+        let keepAwake = KeepAwake()
+        for _ in 1...2 {
+            keepAwake.perform(.on)
+            #expect(keepAwake.isOn)
+            #expect(heldAssertions() == 1)
+        }
+        for _ in 1...2 {
+            keepAwake.perform(.off)
             #expect(!keepAwake.isOn)
             #expect(heldAssertions() == 0)
         }
