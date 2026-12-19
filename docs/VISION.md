@@ -1,0 +1,56 @@
+# speed: vision
+
+**One button in the menu bar that keeps the Mac awake.** Click: awake. Click again: the Mac sleeps
+as usual. That is the whole app.
+
+## Why
+
+A long build, a download, a presentation, a page you are reading: sometimes the Mac should just not
+fall asleep. `caffeinate` needs a terminal, System Settings is the wrong place for something that
+lasts an hour, and most tools for this have grown timers, rules and settings windows. speed stays a
+switch.
+
+## What it does
+
+| Input | Result |
+| --- | --- |
+| Click | Toggles keeping the Mac awake |
+| Right click (or Control-click) | A menu with exactly three items: **Open at Login** (on/off), **Check for Updates…** and **Quit speed** |
+
+The icon is a speedometer, and it is the only status display: needle at full speed while the Mac is
+kept awake, needle at zero and dimmed while it isn't. The tooltip and VoiceOver say the same in words.
+
+## How it behaves
+
+- **Awake means display and system.** While on, neither the display nor the Mac goes to sleep from
+  inactivity, so the screen saver and the automatic lock stay away too.
+- **What you do yourself still works.** Closing the lid, Apple menu → Sleep and locking the screen
+  behave as always.
+- **It always starts off.** Also after a login: speed never keeps the Mac awake without a click, and
+  there is no remembered state to wonder about.
+- **Nothing lingers.** When speed quits or crashes, macOS drops the request by itself.
+- **Updates only when asked.** speed looks for a new version when you choose Check for Updates…, never
+  in the background, and never shows a window by itself.
+- **No permissions, no data.** speed needs no permission and collects nothing. Its only network access
+  is the update you asked for. macOS itself keeps the login item.
+- **English and German**, following the system language.
+
+## Non-goals
+
+No settings window, timers, schedules, per-app rules, battery rules, keyboard shortcut,
+notifications, statistics, or automatic updates. A wish that needs another menu item is a wish for a
+different app.
+
+## Decisions
+
+- **AppKit only, no SwiftUI.** `MenuBarExtra` can't tell a click from a right click; `NSStatusItem` can.
+- **An IOKit power assertion** (`PreventUserIdleDisplaySleep`), the same mechanism as `caffeinate -d`.
+  It is listed under the name speed in `pmset -g assertions`.
+- **`SMAppService` for Open at Login.** The system owns the state; the menu reads it on every opening.
+  If the user has blocked the item in System Settings, speed opens that page instead of failing quietly.
+- **Sparkle 2 for updates**, the only dependency, as in tapboard but without its daily check
+  (`SUEnableAutomaticChecks` and `SUAllowsAutomaticUpdates` are off). Updates are signed with speed's
+  own EdDSA key; builds without the key, and Debug builds, grey the menu item out.
+- **macOS 26 and later, Apple silicon**, built with Xcode 27, like the sibling apps.
+- **Distribution:** signed with Developer ID, notarized and stapled; a disk image for downloading by
+  hand, a zip for Sparkle and the Homebrew cask. See [RELEASE.md](RELEASE.md).

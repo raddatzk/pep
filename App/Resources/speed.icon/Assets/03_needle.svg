@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- The needle, near full speed -->
+<path d="M496.3 516.8 L714.0 486.5 L527.7 603.2 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round"/>
+<circle cx="512" cy="560" r="62" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- The dial: 240 degrees, open at the bottom. An outline, not a stroke: glass would draw an edge
+     across the opening of a stroked arc. -->
+<path d="M215.8 731.0 A342 342 0 1 1 808.2 731.0 A42 42 0 0 1 735.4 689.0 A258 258 0 1 0 288.6 689.0 A42 42 0 0 1 215.8 731.0 Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,97 @@
+# XcodeGen project for speed. The .xcodeproj and App/Info.plist are generated and not in git; run
+# `make generate` after changing this file.
+name: speed
+
+options:
+  bundleIdPrefix: me.raddatz
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  minimumXcodeGenVersion: "2.44.0"
+
+packages:
+  # Self-updates, only on "Check for Updates…" (docs/VISION.md "Decisions"). Pinned: the generated
+  # project keeps no Package.resolved in git.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: "2.11.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: MDQY93XVHF
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    # One binary even in Debug: `make sign` re-signs the app with the team identity, and a separate
+    # speed.debug.dylib would keep its ad-hoc signature, which dyld refuses.
+    ENABLE_DEBUG_DYLIB: NO
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    # The public half of speed's Sparkle signing key (keychain account "speed", docs/RELEASE.md
+    # "Sparkle key"). Empty: the updater is off, and scripts/release-app.sh refuses to release.
+    SPARKLE_PUBLIC_KEY: ""
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  speed:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      # The app's texts, English and German.
+      - path: App/Localizable.xcstrings
+      # The app icon, an Icon Composer file (Liquid Glass layers as SVG).
+      - path: App/Resources/speed.icon
+    dependencies:
+      - package: Sparkle
+        product: Sparkle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.speed
+        PRODUCT_NAME: speed
+        # With the default "AppIcon" the compiler builds the icon but Info.plist never names it.
+        ASSETCATALOG_COMPILER_APPICON_NAME: speed
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: speed
+        CFBundleDisplayName: speed
+        CFBundleExecutable: speed
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: "0.0.1"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "26.0"
+        LSApplicationCategoryType: public.app-category.utilities
+        # Menu bar only, no Dock icon.
+        LSUIElement: true
+        CFBundleDevelopmentRegion: en
+        NSHumanReadableCopyright: "MIT License"
+        # Sparkle: the appcast of the latest GitHub release, read only when the user asks. No
+        # background checks, and no offer to switch them on.
+        SUFeedURL: "https://github.com/raddatzk/speed/releases/latest/download/appcast.xml"
+        SUPublicEDKey: "$(SPARKLE_PUBLIC_KEY)"
+        SUEnableAutomaticChecks: false
+        SUAllowsAutomaticUpdates: false
+        SUVerifyUpdateBeforeExtraction: true
+
+  # Runs without the app: the one file with logic is compiled in.
+  speedTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      - path: App/Sources/KeepAwake.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.speed.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  speed:
+    build:
+      targets:
+        speed: all
+        speedTests: [test]
+    test:
+      targets: [speedTests]
