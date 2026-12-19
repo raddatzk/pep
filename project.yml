@@ -28,8 +28,8 @@ settings:
     ENABLE_DEBUG_DYLIB: NO
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     # The public half of speed's Sparkle signing key (keychain account "speed", docs/RELEASE.md
-    # "Sparkle key"). Empty: the updater is off, and scripts/release-app.sh refuses to release.
-    SPARKLE_PUBLIC_KEY: ""
+    # "One-time setup"). Updates must be signed with its private half.
+    SPARKLE_PUBLIC_KEY: "VMsP6Cr40CqZK27NpPukL8WmpInOmGVCBjo+3jS/CcE="
     MARKETING_VERSION: "0.0.1"
     CURRENT_PROJECT_VERSION: "1"
 
